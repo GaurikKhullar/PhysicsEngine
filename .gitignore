@@ -1,0 +1,14 @@
+# Build output
+build/
+
+# macOS
+.DS_Store
+
+# Editor
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/c_cpp_properties.json
+
+# Debug symbols from Apple's compiler
+*.dSYM/
