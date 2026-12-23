@@ -1,5 +1,5 @@
 #include <cmath>
-#include <PhysicsEngine/include/physicsengine/kinematics/motion1d.hpp>
+#include <physicsengine/kinematics/motion1d.hpp>
 
 double displacement(double initial_pos, double final_pos) {
     return final_pos - initial_pos;

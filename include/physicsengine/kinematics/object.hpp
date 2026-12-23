@@ -1,8 +1,8 @@
 #ifndef OBJECT_HPP
 #define OBJECT_HPP
 
-#include <MathematicsEngine/include/mathengine/algebra/vectors/vec2d.hpp>
 #include <cmath>
+#include <mathengine/algebra/vectors/vec2d.hpp>
 
 class object {
 public:

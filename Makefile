@@ -1,36 +1,42 @@
-CXX      := g++
-CXXFLAGS := -std=c++20 -Wall -Wextra -I..
+CXX      := clang++
+CXXFLAGS := -std=c++20 -Wall -Wextra -g -MMD -MP -Iinclude -I../MathematicsEngine/include
+BUILD    := build
+LIB      := $(BUILD)/libphysicsengine.a
 
-SRC_DIR   := src
-BUILD_DIR := build
-TEST_DIR  := tests
+MATH_DIR := ../MathematicsEngine
+MATH_LIB := $(MATH_DIR)/build/libmathengine.a
 
-# Library sources from this engine, plus the math engine's vec2d.
-SRCS := $(shell find $(SRC_DIR) -name '*.cpp') \
-        ../MathematicsEngine/src/algebra/vectors/vec2d.cpp
-OBJS := $(patsubst %.cpp,$(BUILD_DIR)/%.o,$(notdir $(SRCS)))
+LIB_SRCS  := $(shell find src -name '*.cpp')
+TEST_SRCS := $(shell find tests -name '*_tests.cpp')
 
-TEST_SRCS := $(shell find $(TEST_DIR) -name '*.cpp')
-TEST_BIN  := $(BUILD_DIR)/run_tests
+LIB_OBJS  := $(LIB_SRCS:%.cpp=$(BUILD)/%.o)
+TEST_OBJS := $(TEST_SRCS:%.cpp=$(BUILD)/%.o)
+TEST_BINS := $(TEST_SRCS:%.cpp=$(BUILD)/%)
 
-.PHONY: all test clean
+.PHONY: all lib test clean mathlib
+all: lib $(TEST_BINS)
+lib: $(LIB)
 
-all: $(OBJS)
+mathlib:
+	$(MAKE) -C $(MATH_DIR) lib
 
-test: $(TEST_BIN)
-	./$(TEST_BIN)
+$(MATH_LIB): mathlib
 
-$(TEST_BIN): $(TEST_SRCS) $(OBJS)
-	@mkdir -p $(BUILD_DIR)
-	$(CXX) $(CXXFLAGS) $^ -o $@
+$(LIB): $(LIB_OBJS)
+	@mkdir -p $(dir $@)
+	ar rcs $@ $^
 
-$(BUILD_DIR)/%.o: $(SRC_DIR)/kinematics/%.cpp
-	@mkdir -p $(BUILD_DIR)
+$(TEST_BINS): $(BUILD)/%: $(BUILD)/%.o $(LIB) $(MATH_LIB)
+	$(CXX) $< $(LIB) $(MATH_LIB) -o $@
+
+$(BUILD)/%.o: %.cpp
+	@mkdir -p $(dir $@)
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
-$(BUILD_DIR)/vec2d.o: ../MathematicsEngine/src/algebra/vectors/vec2d.cpp
-	@mkdir -p $(BUILD_DIR)
-	$(CXX) $(CXXFLAGS) -c $< -o $@
+test: all
+	@for t in $(TEST_BINS); do echo "== $$t"; ./$$t || exit 1; done
 
 clean:
-	rm -rf $(BUILD_DIR)
+	rm -rf $(BUILD)
+
+-include $(LIB_OBJS:.o=.d) $(TEST_OBJS:.o=.d)
