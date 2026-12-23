@@ -28,6 +28,9 @@ Written in C++. Each module has its own page in [`docs/`](docs/).
 | Module | Description | Status | Version | Docs |
 |--------|-------------|--------|---------|------|
 
+
+![Bouncing ball](docs/bounce.gif)
+
 ## License
 
 This is a personal, private project, so expect it to change without notice and to include only what I've needed so far. All rights reserved. See [LICENSE](LICENSE). Please contact me if you'd like permission to use it.
