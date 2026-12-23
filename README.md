@@ -4,6 +4,8 @@ A growing physics library written in C++, built from scratch for my own projects
 
 > **Status:** early development
 
+![A ball dropping and bouncing, simulated with the engine](docs/Kinematics/GIFs/bounce.gif)
+
 ## Why I made it
 
 Physics is one of my favourite subjects, and I would rather build my own engine than rely on a third party's. It reinforces what I learn and gives me a foundation I can build other projects on, read from end to end, and change whenever I need to.

@@ -1,5 +1,6 @@
 # Build output
 build/
+/bounce
 
 # macOS
 .DS_Store
@@ -10,4 +11,4 @@ build/
 !.vscode/c_cpp_properties.json
 
 # Debug symbols from Apple's compiler
-*.dSYM//bounce
+*.dSYM/
