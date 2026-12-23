@@ -10,4 +10,4 @@ build/
 !.vscode/c_cpp_properties.json
 
 # Debug symbols from Apple's compiler
-*.dSYM/
+*.dSYM//bounce
