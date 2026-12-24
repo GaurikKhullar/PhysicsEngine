@@ -1,14 +1,22 @@
-# Physics Engine
-
-A growing physics library written in C++, built from scratch for my own projects. It expands with my knowledge and my time.
+# PHYSICS ENGINE
 
 > **Status:** early development
 
-![A ball dropping and bouncing, simulated with the engine](docs/Kinematics/GIFs/bounce.gif)
+## THE "WHAT?"
+This is, as the name suggests a Physics Engine. It is meant for simulating Physics in 1-3 Dimensions. It is made from the ground up (nuances mentioned later) the tradtional way (that is, designed on pen and paper and turning AI assisted coding—which I believe is called Copilot—off). It is planned to support Classical Physics (as that is my secondary focus at University) and will be gradually built up to that point over the year 2027.
 
-## Why I made it
+## "THE WHY?"
+I have had passion for physics since grade six. It started as a love for the cosmos and its spectacular contents. I have been taking Classical Physics (as mentioned before) along with a variety of mathematics courses and decided to put my knowledge to the test and use it in a productive manner. 
 
-Physics is one of my favourite subjects, and I would rather build my own engine than rely on a third party's. It reinforces what I learn and gives me a foundation I can build other projects on, read from end to end, and change whenever I need to.
+## THE "HOW?"
+This is built using my current understanding of concepts of physics, there may be gaps which willbe filled when I encouter them in my studies. This is built the "archaic" way—designed first on pen and paper—becuase I like it that way and its a nice break on the eyes. The mathematics used is also my own understanding put to use through a Mathematics Engine, which I also custom built. 
+
+
+### THE YES, I DID
+
+- Yes, I did use Anthropic's **Claude AI**: This tool was used to generate tests and documentation (such as the function docstrings in header files, as I am mildly imaptient with repetitve tasks). I also used it to learn new concepts and tool (further details on this in the docs folder).
+- Yes, I did not plan a concrete structure for my repo and thus, it may be reaaranged at anytime as I see fit and conveneient (as I did when I decided to use namespaces).
+- Yes, I made this partly because I was bored and I had quite a bit of time on my hands after my finals.
 
 ## Modules
 
@@ -16,47 +24,10 @@ The library is organised by area of physics. Each module has its own page in [`d
 
 | Module | Contents so far | Status |
 |--------|-----------------|--------|
-| [Kinematics](docs/Kinematics/motion1d.md) | 1D motion | In progress |
+| [Kinematics](docs/Kinematics/motion.md) | Motion in 3D | Alpha |
 | Dynamics | None yet | Next up |
-| Thermodynamics | None yet | Planned |
 
 More modules will follow.
 
-## Getting started
-
-You will need:
-
-- A C++20 compiler (the Makefile uses `clang++`) and `make`
-- My Mathematics Engine, which lives in its own repository
-
-Clone both repositories into the same parent folder, using these folder names so the build can find the maths library:
-
-```
-parent-folder/
-├── MathematicsEngine/
-└── PhysicsEngine/
-```
-
-Then run the tests from the `PhysicsEngine` folder:
-
-```bash
-make test
-```
-
-## How it's made
-
-- **Written by me.** I do my own research and write the library myself, using no third-party physics libraries.
-- **AI assistance.** I use Claude (Anthropic's AI assistant) to explain concepts, review my code, help with documentation and generate the tests.
-- **Learning as I go.** I pick up new tools on the fly.
-- **Always changing.** New pieces arrive as I learn more physics and as my projects call for them.
-
-## Background
-
-I'm a Bachelor of Science (Computer Science) student at Mount Royal University. Relevant coursework:
-
-- PHYS 1201: Classical Physics I
-- PHYS 1202: Classical Physics II (*in progress*)
-
-## Licence
-
-This is a personal, private project, so expect it to change without notice and to include only what I've needed so far. All rights reserved. See [LICENCE](LICENCE), and please contact me if you'd like permission to use it.
+### NOTICE
+This is meant to be for personal use and perhaps a showcase, the code is copyrigthed so if you want to use it, have any questions, or want to talk to me, feel free to reach out me. My contact information, credentials and other details can be found on my [WEBSITE](https://gaurikkhullar.github.io/portfolio/).

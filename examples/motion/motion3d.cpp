@@ -40,23 +40,28 @@ int main()
     camera.projection = CAMERA_PERSPECTIVE;
 
     const double eye_y = -camera.position.z;
+    bool paused = false;
 
     while (!WindowShouldClose())
     {
         BeginDrawing();
-        physicsengine::semi_implicit_euler(ball, dt);
-
-        if (!ball.is_stationary)
+        if (IsKeyPressed(KEY_P)) paused = !paused;
+        if (!paused)
         {
-            elapsed += dt;
-        }
+            physicsengine::semi_implicit_euler(ball, dt);
 
-        if (ball.position.y <= eye_y + 10.0) // stop 10 units in front of the camera
-            ball.is_stationary = true;
-        if (ball.position.z < 3.0)
-        {
-            ball.position.z = 3.0;
-            ball.velocity.z = std::fabs(ball.velocity.z);
+            if (!ball.is_stationary)
+            {
+                elapsed += dt;
+            }
+
+            if (ball.position.y <= eye_y + 10.0) // stop 10 units in front of the camera
+                ball.is_stationary = true;
+            if (ball.position.z < 3.0)
+            {
+                ball.position.z = 3.0;
+                ball.velocity.z = std::fabs(ball.velocity.z);
+            }
         }
         ClearBackground(RAYWHITE);
 
