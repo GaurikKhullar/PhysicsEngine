@@ -1,13 +1,20 @@
 #ifndef SEMI_IMPLICIT_EULER_HPP
 #define SEMI_IMPLICIT_EULER_HPP
 
-void semi_implicit_euler(object& o, double dt){
-    // dont bother for stationary objects
-    if (o.is_stationary) return;
-    // update velocity using acceleration
-    o.velocity = vec2d_sum(o.velocity, mul_vec_scal(o.acceleration, dt));
-    // update position with the new velocity 
-    o.position = vec2d_sum(o.position, mul_vec_scal(o.velocity, dt));
-}
+#include <physicsengine/kinematics/object.hpp>
+#include <mathengine/algebra/vectors/vec2d.hpp>
 
+namespace physicsengine
+{
+    inline void semi_implicit_euler(object &o, double dt)
+    {
+        // dont bother for stationary objects
+        if (o.is_stationary)
+            return;
+        // update velocity using acceleration
+        o.velocity = mathengine::vec2d_sum(o.velocity, mathengine::mul_vec_scal(o.acceleration, dt));
+        // update position with the new velocity
+        o.position = mathengine::vec2d_sum(o.position, mathengine::mul_vec_scal(o.velocity, dt));
+    }
+}
 #endif
