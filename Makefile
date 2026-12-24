@@ -39,4 +39,17 @@ test: all
 clean:
 	rm -rf $(BUILD)
 
+BOUNCE := $(BUILD)/examples/bounce
+
+$(BUILD)/examples/bounce.o: CXXFLAGS += $(shell pkg-config --cflags raylib)
+
+$(BOUNCE): $(BUILD)/examples/bounce.o $(LIB) $(MATH_LIB)
+	$(CXX) $^ $(shell pkg-config --libs raylib) -o $@
+
+.PHONY: bounce
+bounce: $(BOUNCE)
+	./$(BOUNCE)
+
+-include $(BUILD)/examples/bounce.d
+
 -include $(LIB_OBJS:.o=.d) $(TEST_OBJS:.o=.d)

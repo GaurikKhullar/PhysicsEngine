@@ -12,7 +12,7 @@ int main(){
     InitWindow(800,600, "Bounce"); // width, hieght and title
     SetTargetFPS(60); // set fps traget to 60fps, thus 60 passes pass would be 1sec real world time
 
-    object ball(false, 1, {0, 100}, {0, 0}, {0, -9.81});
+    physicsengine::object ball(false, 1, {0, 100}, {0, 0}, {0, -9.81});
     bool paused = false;
     /* basic structure for raylib animation 
     while(!WindowShouldClose()){

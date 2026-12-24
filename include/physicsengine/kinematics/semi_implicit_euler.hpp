@@ -12,9 +12,9 @@ namespace physicsengine
         if (o.is_stationary)
             return;
         // update velocity using acceleration
-        o.velocity = mathengine::vec2d_sum(o.velocity, mathengine::mul_vec_scal(o.acceleration, dt));
+        o.velocity = mathengine::vectors::vec2d_sum(o.velocity, mathengine::vectors::mul_vec_scal(o.acceleration, dt));
         // update position with the new velocity
-        o.position = mathengine::vec2d_sum(o.position, mathengine::mul_vec_scal(o.velocity, dt));
+        o.position = mathengine::vectors::vec2d_sum(o.position, mathengine::vectors::mul_vec_scal(o.velocity, dt));
     }
 }
 #endif
