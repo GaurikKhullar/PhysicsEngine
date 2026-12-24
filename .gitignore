@@ -1,6 +1,7 @@
 # Build output
 build/
 /bounce
+/tests
 
 # macOS
 .DS_Store
