@@ -39,17 +39,23 @@ test: all
 clean:
 	rm -rf $(BUILD)
 
-BOUNCE := $(BUILD)/examples/bounce
+MOTION1D := $(BUILD)/examples/motion/motion1d
+MOTION2D := $(BUILD)/examples/motion/motion2d
+MOTION3D := $(BUILD)/examples/motion/motion3d
 
-$(BUILD)/examples/bounce.o: CXXFLAGS += $(shell pkg-config --cflags raylib)
+$(BUILD)/examples/motion/%.o: CXXFLAGS += $(shell pkg-config --cflags raylib)
 
-$(BOUNCE): $(BUILD)/examples/bounce.o $(LIB) $(MATH_LIB)
+$(MOTION1D) $(MOTION2D) $(MOTION3D): $(BUILD)/examples/motion/%: $(BUILD)/examples/motion/%.o $(LIB) $(MATH_LIB)
 	$(CXX) $^ $(shell pkg-config --libs raylib) -o $@
 
-.PHONY: bounce
-bounce: $(BOUNCE)
-	./$(BOUNCE)
+.PHONY: motion1d motion2d motion3d
+motion1d: $(MOTION1D)
+	./$(MOTION1D)
+motion2d: $(MOTION2D)
+	./$(MOTION2D)
+motion3d: $(MOTION3D)
+	./$(MOTION3D)
 
--include $(BUILD)/examples/bounce.d
+-include $(BUILD)/examples/motion/*.d
 
 -include $(LIB_OBJS:.o=.d) $(TEST_OBJS:.o=.d)

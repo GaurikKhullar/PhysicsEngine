@@ -2,6 +2,7 @@
 #define PHYSICSENGINE_OBJECT_HPP
 
 #include <mathengine/algebra/vectors/vec2d.hpp>
+#include <mathengine/algebra/vectors/vec3d.hpp>
 
 namespace physicsengine
 {
@@ -10,19 +11,31 @@ namespace physicsengine
     public:
         bool is_stationary;
         double mass;
-        mathengine::vectors::vec2d position;
-        mathengine::vectors::vec2d velocity;
-        mathengine::vectors::vec2d acceleration;
 
-        object(bool s, double m, mathengine::vectors::vec2d p, mathengine::vectors::vec2d v, mathengine::vectors::vec2d a)
+        int dimensions;
+
+        mathengine::vectors::vec3d position;
+        mathengine::vectors::vec3d velocity;
+        mathengine::vectors::vec3d acceleration;
+
+        object(bool s, double m, int dim, mathengine::vectors::vec3d p, mathengine::vectors::vec3d v, mathengine::vectors::vec3d a)
         {
             is_stationary = s;
             mass = m;
+            dimensions = dim;
             position = p;
+
             if (!is_stationary)
             {
                 velocity = v;
                 acceleration = a;
+            }
+
+            if (dimensions == 2)
+            {
+                position.z = 0.0;
+                velocity.z = 0.0;
+                acceleration.z = 0.0;
             }
         }
 
@@ -31,16 +44,20 @@ namespace physicsengine
             return 0.5 * mass * mathengine::vectors::get_magnitude_squared(velocity);
         }
 
-        double getPotentialEnergy(const mathengine::vectors::vec2d &g) const
+        double getPotentialEnergy(mathengine::vectors::vec3d g) const
         {
-            return -mass * mathengine::vectors::vec2d_dot_product(g, position); // works for any uniform g
+            if (dimensions == 2)
+            {
+                g.z = 0.0;
+            }
+            return -mass * mathengine::vectors::vec3d_dot_product(g, position);
         }
 
-        double getMechanicalEnergy(const mathengine::vectors::vec2d &g) const
+        double getMechanicalEnergy(mathengine::vectors::vec3d g) const
         {
             return getPotentialEnergy(g) + getKineticEnergy();
         }
     };
-} // namespace physicsengine
+}
 
 #endif

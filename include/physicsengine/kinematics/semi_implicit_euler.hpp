@@ -3,6 +3,7 @@
 
 #include <physicsengine/kinematics/object.hpp>
 #include <mathengine/algebra/vectors/vec2d.hpp>
+#include <mathengine/algebra/vectors/vec3d.hpp>
 
 namespace physicsengine
 {
@@ -12,9 +13,9 @@ namespace physicsengine
         if (o.is_stationary)
             return;
         // update velocity using acceleration
-        o.velocity = mathengine::vectors::vec2d_sum(o.velocity, mathengine::vectors::mul_vec_scal(o.acceleration, dt));
+        o.velocity = mathengine::vectors::vec3d_sum(o.velocity, mathengine::vectors::mul_vec_scal(o.acceleration, dt));
         // update position with the new velocity
-        o.position = mathengine::vectors::vec2d_sum(o.position, mathengine::vectors::mul_vec_scal(o.velocity, dt));
+        o.position = mathengine::vectors::vec3d_sum(o.position, mathengine::vectors::mul_vec_scal(o.velocity, dt));
     }
 }
 #endif
