@@ -59,27 +59,6 @@ namespace physicsengine
             constrain(force);
         }
 
-        double getKineticEnergy() const
-        {
-            return 0.5 * mass * mathengine::vectors::get_magnitude_squared(velocity);
-        }
-
-        double getPotentialEnergy(vec g) const
-        {
-            constrain(g);
-            return -mass * mathengine::vectors::vec3d_dot_product(g, position);
-        }
-
-        double getMechanicalEnergy(vec g) const
-        {
-            return getPotentialEnergy(g) + getKineticEnergy();
-        }
-
-        vec getLinearMomentum() const
-        {
-            return mathengine::vectors::mul_vec_scal(velocity, mass);
-        }
-
         void applyForce(const vec &f_applied)
         {
             if (is_stationary)

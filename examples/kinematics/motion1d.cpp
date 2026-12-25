@@ -31,7 +31,6 @@ int main()
         }
         DrawCircle(ball.position.x, 300, 10, RED); // coordinates on the window screen and radius and color
         DrawLine(790, 10, 790, 590, RED);
-        DrawText(TextFormat("Kinetic: %.1f J", ball.getKineticEnergy()), 10, 10, 20, DARKGRAY);
         DrawText(TextFormat("Elapsed: %.1f s", elapsed), 10, 85, 20, DARKGRAY);
         DrawText(TextFormat("Position: <%.1f, %.1f, %.1f> m", ball.position.x, ball.position.y, ball.position.z), 10, 110, 20, DARKGRAY);
         DrawText(TextFormat("Velocity: <%.1f, %.1f, %.1f> m/s", ball.velocity.x, ball.velocity.y, ball.velocity.z), 10, 135, 20, DARKGRAY);

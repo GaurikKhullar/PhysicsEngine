@@ -45,9 +45,6 @@ int main()
         DrawLine(10, 10, 790, 10, RED);
         DrawLine(10, 590, 790, 590, RED);
 
-        DrawText(TextFormat("Kinetic: %.1f J", ball.getKineticEnergy()), 10, 10, 20, DARKGRAY);
-        DrawText(TextFormat("Potential: %.1f J", ball.getPotentialEnergy(g)), 10, 35, 20, DARKGRAY);
-        DrawText(TextFormat("Mechanical: %.1f J", ball.getMechanicalEnergy(g)), 10, 60, 20, DARKGRAY);
         DrawText(TextFormat("Elapsed: %.1f s", elapsed), 10, 85, 20, DARKGRAY);
         DrawText(TextFormat("Position: <%.1f, %.1f, %.1f> m", ball.position.x, ball.position.y, ball.position.z), 10, 110, 20, DARKGRAY);
         DrawText(TextFormat("Velocity: <%.1f, %.1f, %.1f> m/s", ball.velocity.x, ball.velocity.y, ball.velocity.z), 10, 135, 20, DARKGRAY);
