@@ -1,5 +1,5 @@
 #include <cmath>
-#include <physicsengine/kinematics/motion.hpp>
+#include <physicsengine/mechanics/kinematics/motion.hpp>
 
 namespace physicsengine
 {

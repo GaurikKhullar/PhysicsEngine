@@ -56,6 +56,18 @@ motion2d: $(MOTION2D)
 motion3d: $(MOTION3D)
 	./$(MOTION3D)
 
+FORCE1D := $(BUILD)/examples/dynamics/force1d
+
+$(BUILD)/examples/dynamics/%.o: CXXFLAGS += $(shell pkg-config --cflags raylib)
+
+$(FORCE1D): $(BUILD)/examples/dynamics/force1d.o $(LIB) $(MATH_LIB)
+	$(CXX) $^ $(shell pkg-config --libs raylib) -o $@
+
+.PHONY: force1d
+force1d: $(FORCE1D)
+	./$(FORCE1D)
+
+-include $(BUILD)/examples/dynamics/*.d
 -include $(BUILD)/examples/motion/*.d
 
 -include $(LIB_OBJS:.o=.d) $(TEST_OBJS:.o=.d)

@@ -1,8 +1,7 @@
 #ifndef SEMI_IMPLICIT_EULER_HPP
 #define SEMI_IMPLICIT_EULER_HPP
 
-#include <physicsengine/kinematics/object.hpp>
-#include <mathengine/algebra/vectors/vec2d.hpp>
+#include <physicsengine/core/object.hpp>
 #include <mathengine/algebra/vectors/vec3d.hpp>
 
 namespace physicsengine
