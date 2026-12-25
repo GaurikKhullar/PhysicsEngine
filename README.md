@@ -24,7 +24,7 @@ The library is organised by area of physics. Each module has its own page in [`d
 
 | Module | Contents so far | Status |
 |--------|-----------------|--------|
-| [Kinematics](docs/Kinematics/motion.md) | Motion in 3D | Alpha |
+| [Kinematics](docs/Mechanics/Kinematics/motion.md) | Motion in 3D | Alpha |
 | Dynamics | None yet | Next up |
 
 More modules will follow.
