@@ -6,6 +6,7 @@
 
 namespace physicsengine
 {
+    using vec = mathengine::vectors::vec3d;
     class object
     {
     public:
@@ -14,12 +15,12 @@ namespace physicsengine
 
         int dimensions;
 
-        mathengine::vectors::vec3d position;
-        mathengine::vectors::vec3d velocity;
-        mathengine::vectors::vec3d acceleration;
-        mathengine::vectors::vec3d force;
+        vec position;
+        vec velocity;
+        vec acceleration;
+        vec force;
 
-        object(bool s, double m, int dim, mathengine::vectors::vec3d p, mathengine::vectors::vec3d v, mathengine::vectors::vec3d a, mathengine::vectors::vec3d f)
+        object(bool s, double m, int dim, vec p, vec v, vec a, vec f)
         {
             is_stationary = s;
 
@@ -59,23 +60,23 @@ namespace physicsengine
             return 0.5 * mass * mathengine::vectors::get_magnitude_squared(velocity);
         }
 
-        double getPotentialEnergy(mathengine::vectors::vec3d g) const
+        double getPotentialEnergy(vec g) const
         {
             constrain(g);
             return -mass * mathengine::vectors::vec3d_dot_product(g, position);
         }
 
-        double getMechanicalEnergy(mathengine::vectors::vec3d g) const
+        double getMechanicalEnergy(vec g) const
         {
             return getPotentialEnergy(g) + getKineticEnergy();
         }
 
-        mathengine::vectors::vec3d getLinearMomentum() const
+        vec getLinearMomentum() const
         {
             return mathengine::vectors::mul_vec_scal(velocity, mass);
         }
 
-        void applyForce(const mathengine::vectors::vec3d &f_applied)
+        void applyForce(const vec &f_applied)
         {
             if (is_stationary)
                 return;
@@ -94,12 +95,12 @@ namespace physicsengine
         }
 
     private:
-        static void zero(mathengine::vectors::vec3d &v)
+        static void zero(vec &v)
         {
             v.x = v.y = v.z = 0;
         }
 
-        void constrain(mathengine::vectors::vec3d &u) const
+        void constrain(vec &u) const
         {
             if (dimensions == 1)
                 u.y = u.z = 0;

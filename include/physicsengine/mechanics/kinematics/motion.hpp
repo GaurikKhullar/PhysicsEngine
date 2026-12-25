@@ -7,6 +7,7 @@ namespace physicsengine
 {
     namespace kinematics
     {
+        using vec = mathengine::vectors::vec3d;
         /* EQUATIONS OF MOTION */
 
         /* NON ACCELERATED MOTION */
@@ -21,7 +22,7 @@ namespace physicsengine
          * @param final_pos the ending position.
          * @return the displacement from @p initial_pos to @p final_pos.
          */
-        mathengine::vectors::vec3d displacement(mathengine::vectors::vec3d initial_pos, mathengine::vectors::vec3d final_pos);
+        vec displacement(vec initial_pos, vec final_pos);
 
         /* CONSTANT ACCELERATED MOTION */
 
@@ -35,7 +36,7 @@ namespace physicsengine
          * @param time the elapsed time.
          * @return the velocity after @p time.
          */
-        mathengine::vectors::vec3d final_velocity_time(mathengine::vectors::vec3d v_init, mathengine::vectors::vec3d acceleration, double time);
+        vec final_velocity_time(vec v_init, vec acceleration, double time);
 
         /**
          * @brief computes the displacement under constant acceleration: v_init * t + 0.5 * a * t^2.
@@ -47,7 +48,7 @@ namespace physicsengine
          * @param time the elapsed time.
          * @return the displacement after @p time.
          */
-        mathengine::vectors::vec3d displacement_constant_acceleration(mathengine::vectors::vec3d v_init, mathengine::vectors::vec3d acceleration, double time);
+        vec displacement_constant_acceleration(vec v_init, vec acceleration, double time);
 
         /**
          * @brief computes the final speed from the displacement under constant acceleration.
@@ -63,7 +64,7 @@ namespace physicsengine
          * @param disp the displacement over which the object accelerates.
          * @return the speed at displacement @p disp.
          */
-        double final_velocity_displacement(mathengine::vectors::vec3d v_init, mathengine::vectors::vec3d acceleration, mathengine::vectors::vec3d disp);
+        double final_velocity_displacement(vec v_init, vec acceleration, vec disp);
 
         /**
          * @brief computes the displacement from the average velocity: 0.5 * (v_init + v_final) * t.
@@ -75,7 +76,7 @@ namespace physicsengine
          * @param time the elapsed time.
          * @return the displacement after @p time.
          */
-        mathengine::vectors::vec3d displacement_average_velocity(mathengine::vectors::vec3d v_init, mathengine::vectors::vec3d v_final, double time);
+        vec displacement_average_velocity(vec v_init, vec v_final, double time);
 
         /**
          * @brief computes the displacement from the final velocity: v_final * t - 0.5 * a * t^2.
@@ -88,7 +89,41 @@ namespace physicsengine
          * @param time the elapsed time.
          * @return the displacement over @p time.
          */
-        mathengine::vectors::vec3d displacement_final_velocity(mathengine::vectors::vec3d v_final, mathengine::vectors::vec3d acceleration, double time);
+        vec displacement_final_velocity(vec v_final, vec acceleration, double time);
+
+        /**
+         * @brief computes the centripetal acceleration of an object circling a point.
+         *
+         * the result points towards the center, with magnitude v^2 / r. assumes the velocity is
+         * tangent to the circle.
+         *
+         * @param o the object in circular motion.
+         * @param center the center of the circle.
+         * @return the centripetal acceleration in m/s^2.
+         */
+        vec centripetal_acceleration(const object &o, const vec &center);
+
+        /**
+         * @brief computes the time for one full revolution in uniform circular motion.
+         *
+         * uses T = 2 * pi * r / |v|. the object must be moving.
+         *
+         * @param o the object in circular motion.
+         * @param radius the radius of the circle.
+         * @return the period in seconds.
+         */
+        double time_period(const object &o, double radius);
+
+        /**
+         * @brief computes the number of revolutions per second in uniform circular motion.
+         *
+         * the reciprocal of the period: f = |v| / (2 * pi * r). the radius must not be zero.
+         *
+         * @param o the object in circular motion.
+         * @param radius the radius of the circle.
+         * @return the frequency in hertz.
+         */
+        double frequency(const object &o, double radius);
     }
 }
 #endif
