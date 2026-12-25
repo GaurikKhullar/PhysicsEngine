@@ -2,6 +2,7 @@
 #define PHYSICSENGINE_KINEMATICS_MOTION_HPP
 
 #include <mathengine/algebra/vectors/vec3d.hpp>
+#include <physicsengine/core/object.hpp>
 
 namespace physicsengine
 {

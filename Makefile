@@ -56,16 +56,20 @@ motion2d: $(MOTION2D)
 motion3d: $(MOTION3D)
 	./$(MOTION3D)
 
-FORCE1D := $(BUILD)/examples/dynamics/force1d
+MOON_VERLET := $(BUILD)/examples/dynamics/moon_orbit3d-verlet
+MOON_EULER  := $(BUILD)/examples/dynamics/moon_orbit3d-euler
 
-$(BUILD)/examples/dynamics/%.o: CXXFLAGS += $(shell pkg-config --cflags raylib)
-
-$(FORCE1D): $(BUILD)/examples/dynamics/force1d.o $(LIB) $(MATH_LIB)
+$(MOON_VERLET) $(MOON_EULER): $(BUILD)/examples/dynamics/%: $(BUILD)/examples/dynamics/%.o $(LIB) $(MATH_LIB)
 	$(CXX) $^ $(shell pkg-config --libs raylib) -o $@
 
-.PHONY: force1d
-force1d: $(FORCE1D)
-	./$(FORCE1D)
+$(BUILD)/examples/dynamics/%.o: CXXFLAGS += $(shell pkg-config --cflags raylib)
+.PHONY: moon_verlet moon_euler
+moon_verlet: $(MOON_VERLET)
+	./$(MOON_VERLET)
+moon_euler: $(MOON_EULER)
+	./$(MOON_EULER)
+
+-include $(BUILD)/examples/dynamics/*.d
 
 -include $(BUILD)/examples/dynamics/*.d
 -include $(BUILD)/examples/motion/*.d

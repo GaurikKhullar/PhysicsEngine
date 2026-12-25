@@ -18,6 +18,7 @@ namespace physicsengine
         vec position;
         vec velocity;
         vec acceleration;
+        vec previous_acceleration; // an extra member for stomer-verlet 
         vec force;
 
         object(bool s, double m, int dim, vec p, vec v, vec a, vec f)
@@ -40,18 +41,21 @@ namespace physicsengine
             {
                 velocity = v;
                 acceleration = a;
+                previous_acceleration = a;
                 force = f;
             }
             else
             {
                 zero(velocity);
                 zero(acceleration);
+                zero(previous_acceleration);
                 zero(force);
             }
 
             constrain(position);
             constrain(velocity);
             constrain(acceleration);
+            constrain(previous_acceleration);
             constrain(force);
         }
 

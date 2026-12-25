@@ -22,10 +22,10 @@ This is built using my current understanding of concepts of physics, there may b
 
 The library is organised by area of physics. Each module has its own page in [`docs/`](docs/) as it is built.
 
-| Module | Contents so far | Status |
+| Module | Status | Version |
 |--------|-----------------|--------|
-| [Kinematics](docs/Mechanics/Kinematics/motion.md) | Motion in 3D | Alpha |
-| Dynamics | None yet | Next up |
+| [Kinematics](docs/Mechanics/Kinematics/kinematics.md) | Operational | 0.2.0 |
+| [Dynamics](docs/Mechanics/Dynamics/dynamics.md) | Operational | 0.1.0 |
 
 More modules will follow.
 
