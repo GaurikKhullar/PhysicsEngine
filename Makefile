@@ -39,13 +39,13 @@ test: all
 clean:
 	rm -rf $(BUILD)
 
-MOTION1D := $(BUILD)/examples/motion/motion1d
-MOTION2D := $(BUILD)/examples/motion/motion2d
-MOTION3D := $(BUILD)/examples/motion/motion3d
+MOTION1D := $(BUILD)/examples/kinematics/motion1d
+MOTION2D := $(BUILD)/examples/kinematics/motion2d
+MOTION3D := $(BUILD)/examples/kinematics/motion3d
 
-$(BUILD)/examples/motion/%.o: CXXFLAGS += $(shell pkg-config --cflags raylib)
+$(BUILD)/examples/kinematics/%.o: CXXFLAGS += $(shell pkg-config --cflags raylib)
 
-$(MOTION1D) $(MOTION2D) $(MOTION3D): $(BUILD)/examples/motion/%: $(BUILD)/examples/motion/%.o $(LIB) $(MATH_LIB)
+$(MOTION1D) $(MOTION2D) $(MOTION3D): $(BUILD)/examples/kinematics/%: $(BUILD)/examples/kinematics/%.o $(LIB) $(MATH_LIB)
 	$(CXX) $^ $(shell pkg-config --libs raylib) -o $@
 
 .PHONY: motion1d motion2d motion3d
@@ -72,6 +72,6 @@ moon_euler: $(MOON_EULER)
 -include $(BUILD)/examples/dynamics/*.d
 
 -include $(BUILD)/examples/dynamics/*.d
--include $(BUILD)/examples/motion/*.d
+-include $(BUILD)/examples/kinematics/*.d
 
 -include $(LIB_OBJS:.o=.d) $(TEST_OBJS:.o=.d)

@@ -3,6 +3,7 @@
 #include <physicsengine/core/stormer_verlet.hpp>
 #include <physicsengine/mechanics/dynamics/forces.hpp>
 #include <physicsengine/mechanics/kinematics/motion.hpp>
+#include <physicsengine/mechanics/dynamics/energy.hpp>
 #include <mathengine/algebra/vectors/vec3d.hpp>
 #include <mathengine/mathengine_conversions.hpp>
 #include <cmath>
@@ -15,6 +16,15 @@
 static Vector3 toRaylib(const mathengine::vectors::vec3d &v)
 {
     return {(float)v.x, (float)v.z, (float)-v.y};
+}
+
+// calculates the mechanical energy of the moon at each step
+static double energy(const physicsengine::object &moon, const physicsengine::object &earth)
+{
+    double kinetic = physicsengine::energy::kinetic_energy(moon.mass, moon.velocity);
+    double potential = physicsengine::energy::orbital_potential_energy(
+        moon.mass, earth.mass, mathengine::vectors::get_magnitude(moon.position));
+    return physicsengine::energy::mechanical_energy(kinetic, potential);
 }
 
 int main()
@@ -44,6 +54,14 @@ int main()
     /* to pause and unpause the simulation */
     bool paused = false;
 
+    // added initial calculated acceleration for a proper verlet
+    moon.clearForces();
+    moon.applyForce(physicsengine::forces::gravitation_force(moon, earth));
+    moon.updateAcceleration();
+
+    const double initial_energy = energy(moon, earth); // to track the errors for visual evidence of Verlet method's error reduction comapred to Euler's
+    double peak_error = 0;
+
     InitWindow(1000, 1000, "Moon's Orbit: Earth");
     SetTargetFPS(60);
 
@@ -67,6 +85,7 @@ int main()
 
                 physicsengine::verlet_velocity(moon, dt);
                 elapsed += dt;
+                peak_error = std::fmax(peak_error, std::fabs((energy(moon, earth) - initial_energy) / initial_energy)); // updating the peak error each step
             }
         }
         ClearBackground(RAYWHITE);
@@ -77,6 +96,7 @@ int main()
 
         EndMode3D();
         DrawText(TextFormat("Elapsed: %.1f days", elapsed / 86400.0), 10, 400, 20, DARKGRAY);
+        DrawText(TextFormat("Peak energy error: %.2e", peak_error), 10, 430, 20, DARKGRAY);
         EndDrawing();
     }
     CloseWindow();
