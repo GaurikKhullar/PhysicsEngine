@@ -1,7 +1,7 @@
-#include <cmath>
 #include <physicsengine/mechanics/kinematics/motion.hpp>
 #include <physicsengine/core/object.hpp>
 #include <mathengine/mathengine_constants.hpp>
+#include <mathengine/mathengine_functions.hpp>
 
 namespace physicsengine
 {
@@ -26,7 +26,7 @@ namespace physicsengine
 
         double final_velocity_displacement(vec v_init, vec acceleration, vec disp)
         {
-            return std::sqrt(get_magnitude_squared(v_init) + 2.0 * vec3d_dot_product(acceleration, disp));
+            return mathengine::r_sqrt(get_magnitude_squared(v_init) + 2.0 * vec3d_dot_product(acceleration, disp));
         }
 
         vec displacement_average_velocity(vec v_init, vec v_final, double time)

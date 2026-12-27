@@ -1,6 +1,6 @@
 #include <physicsengine/core/object.hpp>
 #include <physicsengine/core/semi_implicit_euler.hpp>
-#include <cmath>
+
 #include <raylib.h>
 
 int main()

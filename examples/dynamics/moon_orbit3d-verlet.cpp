@@ -6,7 +6,8 @@
 #include <physicsengine/mechanics/dynamics/energy.hpp>
 #include <mathengine/algebra/vectors/vec3d.hpp>
 #include <mathengine/mathengine_conversions.hpp>
-#include <cmath>
+#include <mathengine/trigonometry/trig.hpp>
+#include <mathengine/mathengine_functions.hpp>
 #include <raylib.h>
 
 /* THIS FILE IS THE SAME CODE AS RHE MOON_ORBIT-EULER.CPP BUT REPLACES EULERS METHOD WITH STORMER-VERLET, EVERYTHING ELSE IS THE EXACT SAME CODE */
@@ -37,8 +38,8 @@ int main()
 
     double tilt = mathengine::conversions::convert_degrees_to_radians(5.0);
     /* the next two variables are needed as moons orbit is elliptical and also, titled */
-    mathengine::vectors::vec3d perigee_velocity(0, 1082 * std::cos(tilt), 1082 * std::sin(tilt)); // the perigee velocity 1082; velocity when closest to earth, from wikipedia
-    mathengine::vectors::vec3d perigee_distance(3.633e8, 0, 0);                                   // the perigee distance; distance when closest to earth, from wikipedia
+    mathengine::vectors::vec3d perigee_velocity(0, 1082 * mathengine::trigonometry::cosine(tilt), 1082 * mathengine::trigonometry::sine(tilt)); // the perigee velocity 1082; velocity when closest to earth, from wikipedia
+    mathengine::vectors::vec3d perigee_distance(3.633e8, 0, 0);                                                                                 // the perigee distance; distance when closest to earth, from wikipedia
 
     /* create a 3D camera element, from raylib and setup */
     Camera3D camera = {};
@@ -85,7 +86,7 @@ int main()
 
                 physicsengine::verlet_velocity(moon, dt);
                 elapsed += dt;
-                peak_error = std::fmax(peak_error, std::fabs((energy(moon, earth) - initial_energy) / initial_energy)); // updating the peak error each step
+                peak_error = mathengine::maximum(peak_error, mathengine::absolute((energy(moon, earth) - initial_energy) / initial_energy)); // updating the peak error each step
             }
         }
         ClearBackground(RAYWHITE);

@@ -1,6 +1,5 @@
 #include <physicsengine/core/object.hpp>
 #include <physicsengine/core/semi_implicit_euler.hpp>
-#include <cmath>
 #include <raylib.h>
 
 // using this move my vector convention to raylibs, raylibs kind of annoying if I dare say so myself. As a math junkie, this grinds my gears.

@@ -1,7 +1,6 @@
 #include <physicsengine/core/object.hpp>
 #include <physicsengine/mechanics/dynamics/forces.hpp>
-#include <cmath>
-#include <algorithm>
+#include <mathengine/mathengine_functions.hpp>
 
 namespace physicsengine
 {
@@ -19,7 +18,7 @@ namespace physicsengine
             double magnitude = constants::GRAVITATION * a.mass * b.mass / r_squared;
 
             // d / |d| is the unit direction
-            return mathengine::vectors::mul_vec_scal(d, magnitude / std::sqrt(r_squared));
+            return mathengine::vectors::mul_vec_scal(d, magnitude / mathengine::r_sqrt(r_squared));
         }
 
         vec normal_force(const vec &force, const vec &surface_normal)
@@ -39,7 +38,7 @@ namespace physicsengine
             if (app == 0.0)
                 return {0, 0, 0};                                             // nothing to resist
             double f_max = mu_s * mathengine::vectors::get_magnitude(normal); // get the maximum static friction possible
-            double f_fric = std::min(app, f_max);
+            double f_fric = mathengine::minimum(app, f_max);
 
             return mathengine::vectors::mul_vec_scal(applied, -f_fric / app);
         }
